@@ -457,7 +457,7 @@ function App() {
 
         <aside className={`room-panel ${mobilePanel === 'room' ? 'mobile-open' : ''}`}>
           <div className="mobile-panel-header"><span>room</span><button onClick={() => setMobilePanel(null)} aria-label="close room"><X size={18} /></button></div>
-          <RoomCard mode={roomMode} state={gameState} currentPlayer={currentPlayer} roomLink={roomLink} roomStatus={roomStatus} onCopy={copyInvite} onShare={copyInvite} onInvite={openHostModal} />
+          <RoomCard mode={roomMode} state={gameState} currentPlayer={currentPlayer} roomLink={roomLink} roomCode={roomLink?.roomCode || INVITE_ROOM} roomStatus={roomStatus} onCopy={copyInvite} onShare={copyInvite} onInvite={openHostModal} />
           <div className="room-note"><Sparkles size={16} /><span>everyone edits the same grid. watch their cursors glide in real time.</span></div>
           <div className="support-card"><div className="support-card-icon"><MessageCircle size={17} /></div><div><strong>keep it light</strong><span>no accounts, no leaderboard, no pressure.</span></div></div>
         </aside>
@@ -603,11 +603,11 @@ function ClueList({ title, clues, activeClue, onSelect, answers }: { title: stri
   );
 }
 
-function RoomCard({ mode, state, currentPlayer, roomLink, roomStatus, onCopy, onShare, onInvite }: { mode: RoomMode; state: RoomState; currentPlayer?: Player; roomLink: RoomLink | null; roomStatus: string; onCopy: () => void; onShare: () => void; onInvite: () => void }) {
+function RoomCard({ mode, state, currentPlayer, roomLink, roomCode, roomStatus, onCopy, onShare, onInvite }: { mode: RoomMode; state: RoomState; currentPlayer?: Player; roomLink: RoomLink | null; roomCode: string | null; roomStatus: string; onCopy: () => void; onShare: () => void; onInvite: () => void }) {
   const friends = state.players.filter((player) => player.id !== currentPlayer?.id);
   return (
     <div className="room-card">
-      <div className="room-card-head"><div><span className="eyebrow">{mode === 'solo' ? 'your desk' : 'live room'}</span><h2>{mode === 'solo' ? 'just you, for now.' : roomLink?.roomCode || 'opening room…'}</h2></div><span className={`room-status-icon ${mode !== 'solo' ? 'is-live' : ''}`}>{mode === 'solo' ? <MousePointer2 size={17} /> : <Wifi size={17} />}</span></div>
+      <div className="room-card-head"><div><span className="eyebrow">{mode === 'solo' ? 'your desk' : 'live room'}</span><h2>{mode === 'solo' ? 'just you, for now.' : roomCode || 'opening room…'}</h2></div><span className={`room-status-icon ${mode !== 'solo' ? 'is-live' : ''}`}>{mode === 'solo' ? <MousePointer2 size={17} /> : <Wifi size={17} />}</span></div>
       {mode === 'solo' ? (
         <div className="solo-room-copy"><p>solve at your own pace, then open a room whenever a clue needs a second brain.</p><button className="outline-button" onClick={onInvite}><UserPlus size={16} /> invite friends</button></div>
       ) : (
