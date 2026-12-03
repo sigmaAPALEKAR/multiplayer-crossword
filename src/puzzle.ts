@@ -68,14 +68,14 @@ function normalizeClue(value: unknown, direction: Direction): PuzzleClue | null 
 }
 
 async function fetchJson(url: string): Promise<unknown> {
-  const response = await fetch(url, { headers: { accept: 'application/json' } });
+  const response = await fetch(url, { cache: 'no-store', headers: { accept: 'application/json' } });
   if (!response.ok) throw new Error(`puzzle source returned ${response.status}`);
   return response.json();
 }
 
 export async function loadPuzzle(): Promise<{ puzzle: Puzzle; live: boolean }> {
   const base = import.meta.env.BASE_URL || './';
-  const staticUrl = `${base.replace(/\/$/, '')}/puzzle.json`;
+  const staticUrl = `${base.replace(/\/$/, '')}/puzzle.json?day=${new Date().toISOString().slice(0, 10)}`;
   try {
     const puzzle = normalizePuzzle(await fetchJson(staticUrl));
     if (puzzle) return { puzzle, live: true };
